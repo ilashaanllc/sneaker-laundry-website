@@ -6,7 +6,7 @@ import { WorkGallery } from '@/components/work-gallery'
 import { BeforeAfterSlider } from '@/components/before-after-slider'
 import { Marquee } from '@/components/marquee'
 import { ClosingCta } from '@/components/closing-cta'
-import { featuredWork, site } from '@/lib/site'
+import { site, work } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Our Work',
@@ -39,8 +39,8 @@ export default function OurWorkPage() {
         <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
           <SectionHeading eyebrow="Before / After" title={<span id="sliders-heading">The transformation</span>} />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <BeforeAfterSlider {...featuredWork} />
-            <BeforeAfterSlider label="Leather boot, clean & condition" />
+            <BeforeAfterSlider {...work.suedeNylon} />
+            <BeforeAfterSlider {...work.whiteLeather} />
             <BeforeAfterSlider label="Mesh runner, full clean" />
           </div>
         </div>

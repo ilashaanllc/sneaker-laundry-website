@@ -44,10 +44,17 @@ export const press = [
   },
 ]
 
-export const featuredWork = {
-  label: 'Nylon & suede pair, deep clean',
-  before: '/work/suede-nylon-before.webp',
-  after: '/work/suede-nylon-after.webp',
+export const work = {
+  suedeNylon: {
+    label: 'Nylon & suede pair, deep clean',
+    before: '/work/suede-nylon-before.webp',
+    after: '/work/suede-nylon-after.webp',
+  },
+  whiteLeather: {
+    label: 'White leather high-tops, full clean',
+    before: '/work/white-leather-before.webp',
+    after: '/work/white-leather-after.webp',
+  },
 }
 
 export const materials = ['Canvas', 'Leather', 'Suede', 'Nubuck', 'Mesh', 'Flyknit', 'And more']

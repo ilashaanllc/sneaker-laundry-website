@@ -1,6 +1,6 @@
 import { BeforeAfterSlider } from '@/components/before-after-slider'
 import { CtaLink, SectionHeading } from '@/components/brand'
-import { featuredWork } from '@/lib/site'
+import { work } from '@/lib/site'
 
 export function BeforeAfterPreview() {
   return (
@@ -15,8 +15,8 @@ export function BeforeAfterPreview() {
         </CtaLink>
       </div>
       <div className="mt-12 grid gap-8 md:grid-cols-2">
-        <BeforeAfterSlider {...featuredWork} />
-        <BeforeAfterSlider label="Suede pair, restoration" />
+        <BeforeAfterSlider {...work.suedeNylon} />
+        <BeforeAfterSlider {...work.whiteLeather} />
       </div>
     </section>
   )

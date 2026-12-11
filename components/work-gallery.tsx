@@ -1,16 +1,18 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { PhotoPlaceholder } from '@/components/brand'
+import { work } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const categories = ['All', 'Sneakers', 'Boots', 'Caps', 'Clothing'] as const
 type Category = (typeof categories)[number]
 
-const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean }[] = [
-  { category: 'Sneakers', label: 'Sneaker 01', tall: true },
+const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string }[] = [
+  { category: 'Sneakers', label: work.suedeNylon.label, tall: true, src: work.suedeNylon.after },
   { category: 'Boots', label: 'Boot 01' },
-  { category: 'Sneakers', label: 'Sneaker 02' },
+  { category: 'Sneakers', label: work.whiteLeather.label, tall: true, src: work.whiteLeather.after },
   { category: 'Caps', label: 'Cap 01' },
   { category: 'Clothing', label: 'Clothing 01', tall: true },
   { category: 'Sneakers', label: 'Sneaker 03' },
@@ -50,10 +52,22 @@ export function WorkGallery() {
       <ul className="columns-2 gap-4 md:columns-3 [&>li]:mb-4">
         {visible.map((item) => (
           <li key={item.label} className="group relative break-inside-avoid animate-in fade-in duration-300">
-            <PhotoPlaceholder
-              label={`${item.label} (after)`}
-              className={cn('transition-transform group-hover:scale-[1.01]', item.tall ? 'aspect-[3/4]' : 'aspect-square')}
-            />
+            {item.src ? (
+              <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-border">
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 50vw"
+                  className="object-cover transition-transform group-hover:scale-[1.02]"
+                />
+              </div>
+            ) : (
+              <PhotoPlaceholder
+                label={`${item.label} (after)`}
+                className={cn('transition-transform group-hover:scale-[1.01]', item.tall ? 'aspect-[3/4]' : 'aspect-square')}
+              />
+            )}
             <span className="absolute bottom-3 left-3 rounded-full border-2 border-foreground bg-card px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
               {item.category}
             </span>
