@@ -1,11 +1,13 @@
 import { Bike, Home, Store } from 'lucide-react'
+import Image from 'next/image'
 import { CtaLink, PhotoPlaceholder, SectionHeading } from '@/components/brand'
+import { photos, work } from '@/lib/site'
 
-const services = [
-  { title: 'Sneaker Cleaning', body: 'Deep clean for uppers, midsoles, outsoles and laces. Done by hand, material by material.' },
-  { title: 'Restoration', body: 'Whitening, touch-ups and revival work for pairs that look past saving.' },
+const services: { title: string; body: string; img?: string; alt?: string; pos?: string }[] = [
+  { title: 'Sneaker Cleaning', img: work.canvasLowTop.after, alt: 'Clean black canvas low-tops', body: 'Deep clean for uppers, midsoles, outsoles and laces. Done by hand, material by material.' },
+  { title: 'Restoration', img: photos.suedeLowTop.src, alt: 'Suede low-tops: restored pair above, before below', body: 'Whitening, touch-ups and revival work for pairs that look past saving.' },
   { title: 'Boots & Leather', body: 'Careful cleaning and conditioning for boots, formal shoes and leather pieces.' },
-  { title: 'Caps & Clothing', body: 'Caps, jackets and streetwear pieces cleaned with the same attention as the kicks.' },
+  { title: 'Caps & Clothing', img: photos.cap.src, alt: 'Clean corduroy trucker cap', pos: 'object-bottom', body: 'Caps, jackets and streetwear pieces cleaned with the same attention as the kicks.' },
 ]
 
 export function Services() {
@@ -22,7 +24,13 @@ export function Services() {
             key={s.title}
             className="group flex flex-col gap-4 rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-1 hover:border-foreground"
           >
-            <PhotoPlaceholder label={s.title} className="aspect-square" />
+            {s.img ? (
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-border">
+                <Image src={s.img} alt={s.alt ?? s.title} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className={`object-cover ${s.pos ?? ''}`} />
+              </div>
+            ) : (
+              <PhotoPlaceholder label={s.title} className="aspect-square" />
+            )}
             <h3 className="font-display text-2xl uppercase">{s.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
           </li>

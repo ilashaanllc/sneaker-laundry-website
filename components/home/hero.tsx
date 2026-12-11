@@ -1,5 +1,6 @@
-import { CtaLink, PhotoPlaceholder, Sticker } from '@/components/brand'
-import { site } from '@/lib/site'
+import Image from 'next/image'
+import { CtaLink, Sticker } from '@/components/brand'
+import { photos, site } from '@/lib/site'
 
 export function HomeHero() {
   return (
@@ -32,7 +33,9 @@ export function HomeHero() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <PhotoPlaceholder label="Hero: freshly cleaned sneaker" className="aspect-[4/5] w-full" />
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border-2 border-foreground">
+            <Image src={photos.runner.src} alt="Freshly cleaned runner sneaker" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
           <div className="absolute -bottom-6 -left-2 flex rotate-[-4deg] flex-col rounded-2xl border-2 border-foreground bg-ink px-5 py-4 text-ink-foreground shadow-[6px_6px_0_0_var(--primary)] sm:-left-6">
             <span className="font-display text-5xl leading-none text-primary md:text-6xl">{site.stat}</span>
             <span className="text-xs font-semibold uppercase tracking-[0.2em]">{site.statLabel}</span>

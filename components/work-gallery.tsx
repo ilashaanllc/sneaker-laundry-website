@@ -3,28 +3,31 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { PhotoPlaceholder } from '@/components/brand'
-import { work } from '@/lib/site'
+import { photos, work } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const categories = ['All', 'Sneakers', 'Boots', 'Caps', 'Clothing'] as const
 type Category = (typeof categories)[number]
 
-const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string }[] = [
+const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string; wide?: boolean }[] = [
   { category: 'Sneakers', label: work.suedeNylon.label, tall: true, src: work.suedeNylon.after },
   { category: 'Boots', label: 'Boot 01' },
   { category: 'Sneakers', label: work.whiteLeather.label, tall: true, src: work.whiteLeather.after },
-  { category: 'Caps', label: 'Cap 01' },
+  { category: 'Sneakers', label: photos.suedeLowTop.label, src: photos.suedeLowTop.src, wide: true },
+  { category: 'Caps', label: photos.cap.label, tall: true, src: photos.cap.src },
   { category: 'Clothing', label: 'Clothing 01', tall: true },
   { category: 'Sneakers', label: work.canvasLowTop.label, tall: true, src: work.canvasLowTop.after },
   { category: 'Boots', label: 'Boot 02', tall: true },
   { category: 'Caps', label: 'Cap 02' },
-  { category: 'Sneakers', label: 'Sneaker 04' },
+  { category: 'Sneakers', label: photos.runner.label, tall: true, src: photos.runner.src },
   { category: 'Clothing', label: 'Clothing 02' },
 ]
 
 export function WorkGallery() {
   const [active, setActive] = useState<Category>('All')
-  const visible = active === 'All' ? items : items.filter((i) => i.category === active)
+  const filtered = active === 'All' ? items : items.filter((i) => i.category === active)
+  // Real photos first, placeholders after.
+  const visible = [...filtered.filter((i) => i.src), ...filtered.filter((i) => !i.src)]
 
   return (
     <div className="flex flex-col gap-8">
@@ -53,7 +56,7 @@ export function WorkGallery() {
         {visible.map((item) => (
           <li key={item.label} className="group relative break-inside-avoid animate-in fade-in duration-300">
             {item.src ? (
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-border">
+              <div className={cn('relative overflow-hidden rounded-xl border border-border', item.wide ? 'aspect-[8/7]' : 'aspect-[3/4]')}>
                 <Image
                   src={item.src}
                   alt={item.label}

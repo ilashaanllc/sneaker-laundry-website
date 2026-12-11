@@ -62,4 +62,10 @@ export const work = {
   },
 }
 
+export const photos = {
+  cap: { src: '/work/corduroy-cap-after.webp', label: 'Corduroy trucker cap, clean' },
+  runner: { src: '/work/runner-after.webp', label: 'Mesh & leather runner, clean' },
+  suedeLowTop: { src: '/work/suede-lowtop-before-after.webp', label: 'Suede low-tops, restored (top) vs before (bottom)' },
+}
+
 export const materials = ['Canvas', 'Leather', 'Suede', 'Nubuck', 'Mesh', 'Flyknit', 'And more']
