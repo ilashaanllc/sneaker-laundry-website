@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils'
 const categories = ['All', 'Sneakers', 'Boots', 'Caps', 'Clothing'] as const
 type Category = (typeof categories)[number]
 
-const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string; wide?: boolean }[] = [
+const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string; wide?: boolean; square?: boolean }[] = [
   { category: 'Sneakers', label: work.suedeNylon.label, tall: true, src: work.suedeNylon.after },
-  { category: 'Boots', label: 'Boot 01' },
+  { category: 'Boots', label: photos.boots.label, src: photos.boots.src, square: true },
   { category: 'Sneakers', label: work.whiteLeather.label, tall: true, src: work.whiteLeather.after },
   { category: 'Sneakers', label: photos.suedeLowTop.label, src: photos.suedeLowTop.src, wide: true },
   { category: 'Caps', label: photos.cap.label, tall: true, src: photos.cap.src },
@@ -57,7 +57,7 @@ export function WorkGallery() {
         {visible.map((item) => (
           <li key={item.label} className="group relative break-inside-avoid animate-in fade-in duration-300">
             {item.src ? (
-              <div className={cn('relative overflow-hidden rounded-xl border border-border', item.wide ? 'aspect-[8/7]' : 'aspect-[3/4]')}>
+              <div className={cn('relative overflow-hidden rounded-xl border border-border', item.wide ? 'aspect-[8/7]' : item.square ? 'aspect-square' : 'aspect-[3/4]')}>
                 <Image
                   src={item.src}
                   alt={item.label}

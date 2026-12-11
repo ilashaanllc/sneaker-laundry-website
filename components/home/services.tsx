@@ -6,7 +6,7 @@ import { photos, work } from '@/lib/site'
 const services: { title: string; body: string; img?: string; alt?: string; pos?: string }[] = [
   { title: 'Sneaker Cleaning', img: work.canvasLowTop.after, alt: 'Clean black canvas low-tops', body: 'Deep clean for uppers, midsoles, outsoles and laces. Done by hand, material by material.' },
   { title: 'Restoration', img: photos.suedeLowTop.src, alt: 'Suede low-tops: restored pair above, before below', body: 'Whitening, touch-ups and revival work for pairs that look past saving.' },
-  { title: 'Boots & Leather', body: 'Careful cleaning and conditioning for boots, formal shoes and leather pieces.' },
+  { title: 'Boots & Leather', img: photos.boots.src, alt: 'Clean nubuck work boots', body: 'Careful cleaning and conditioning for boots, formal shoes and leather pieces.' },
   { title: 'Caps & Clothing', img: photos.cap.src, alt: 'Clean corduroy trucker cap', pos: 'object-bottom', body: 'Caps, jackets and streetwear pieces cleaned with the same attention as the kicks.' },
 ]
 
