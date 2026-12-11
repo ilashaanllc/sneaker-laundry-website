@@ -15,8 +15,6 @@ export const site = {
   location: 'Harare CBD, Zimbabwe',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Smart+Zhet+Sneaker+Laundry+Harare',
   url: 'https://smartzhet.com',
-  // Set to e.g. '/logo.png' once the logo file is in /public; until then a text mark is shown.
-  logoSrc: null as string | null,
 }
 
 export function whatsappLink(message?: string) {
@@ -29,6 +27,7 @@ export const navLinks = [
   { href: '/our-work', label: 'Our Work' },
   { href: '/who-we-are', label: 'Who We Are' },
   { href: '/community', label: 'Community' },
+  { href: '/prices', label: 'Prices' },
   { href: '/products', label: 'Products' },
 ]
 

@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pt-16 pb-28 md:px-6 md:pb-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-3">
-            <LogoMark className="size-14 border-ink-foreground bg-ink text-3xl text-ink-foreground" />
+            <LogoMark tone="light" className="size-20" />
             <p className="font-script text-4xl text-primary md:text-5xl">{site.tagline}</p>
             <p className="max-w-sm text-sm leading-relaxed text-ink-foreground/70">{site.claim}</p>
           </div>

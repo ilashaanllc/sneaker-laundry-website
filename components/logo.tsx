@@ -1,24 +1,17 @@
 import Image from 'next/image'
-import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-export function LogoMark({ className }: { className?: string }) {
-  if (site.logoSrc) {
-    return (
-      <span className={cn('relative inline-flex size-10 shrink-0 overflow-hidden rounded-full', className)}>
-        <Image src={site.logoSrc} alt="" fill sizes="56px" className="object-contain" priority />
-      </span>
-    )
-  }
+export function LogoMark({ className, tone = 'dark' }: { className?: string; tone?: 'dark' | 'light' }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-card font-display text-2xl leading-none text-foreground',
-        className,
-      )}
-    >
-      Z
+    <span className={cn('relative inline-block size-11 shrink-0', className)}>
+      <Image
+        src={tone === 'light' ? '/logo-mark-light.png' : '/logo-mark.png'}
+        alt=""
+        fill
+        sizes="96px"
+        className="object-contain"
+        priority
+      />
     </span>
   )
 }

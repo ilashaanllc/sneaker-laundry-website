@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
       { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
   },
@@ -51,6 +50,8 @@ const jsonLd = {
   name: site.name,
   slogan: site.tagline,
   email: site.email,
+  logo: `${site.url}/logo-full.png`,
+  image: `${site.url}/logo-full.png`,
   telephone: `+${site.whatsappNumber}`,
   address: { '@type': 'PostalAddress', streetAddress: 'Harare CBD', addressLocality: 'Harare', addressCountry: 'ZW' },
   hasMap: site.mapsUrl,

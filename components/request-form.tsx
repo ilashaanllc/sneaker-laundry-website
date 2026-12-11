@@ -3,16 +3,23 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { Bike, Camera, Home, MessageCircle, Store } from 'lucide-react'
+import { packages, turnaround } from '@/lib/prices'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const itemTypes = ['Sneakers', 'Boots', 'Formal shoes', 'Sandals / slides', 'Cap', 'Clothing', 'Other']
+const itemTypes = ['Sneakers', 'Boots', 'Formal shoes', 'Sandals / slides', 'Cap', 'Clothing', 'Luggage / handbag', 'Other']
+const serviceOptions = [
+  ...packages.map((p) => `${p.name} (${p.price})`),
+  'Repair / extras (re-glue, repaint, re-sew...)',
+  'Not sure, please advise',
+]
+const turnaroundOptions = turnaround.map((t) => `${t.name}${t.body ? ` (${t.body})` : ` (${t.price})`}`)
 type Option = 'Drop-off' | 'Biker pickup' | 'Home visit'
 
 const options = [
   { value: 'Drop-off', icon: Store, hint: 'You bring your item to our drop-off zone. We send you the location on WhatsApp.' },
   { value: 'Biker pickup', icon: Bike, hint: 'Our biker collects from your address and brings it back clean.' },
-  { value: 'Home visit', icon: Home, hint: 'Concierge service: we come to you and clean your pairs at your home.' },
+  { value: 'Home visit', icon: Home, hint: 'Concierge: we come to you and clean at your home. $150 for 10 pairs.' },
 ] as const
 
 const needsAddress = (o: Option) => o !== 'Drop-off'
@@ -31,6 +38,8 @@ export function RequestForm() {
     const name = String(data.get('name') ?? '').trim()
     const phone = String(data.get('phone') ?? '').trim()
     const item = String(data.get('item') ?? '').trim()
+    const service = String(data.get('service') ?? '').trim()
+    const speed = String(data.get('speed') ?? '').trim()
     const notes = String(data.get('notes') ?? '').trim()
     const address = String(data.get('address') ?? '').trim()
     const when = String(data.get('when') ?? '').trim()
@@ -54,6 +63,8 @@ export function RequestForm() {
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Item type: ${item}`,
+      service ? `Service: ${service}` : null,
+      speed ? `Turnaround: ${speed}` : null,
       `Option: ${option}`,
       needsAddress(option) ? `Address: ${address}` : null,
       needsAddress(option) && when ? `Preferred day/time: ${when}` : null,
@@ -91,6 +102,30 @@ export function RequestForm() {
           ))}
         </select>
       </Field>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="service" label="Service">
+          <select id="rf-service" name="service" defaultValue={serviceOptions[serviceOptions.length - 1]} className={cn(fieldClass, 'appearance-none')}>
+            {serviceOptions.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </Field>
+        <Field id="speed" label="Turnaround">
+          <select id="rf-speed" name="speed" defaultValue={turnaroundOptions[0]} className={cn(fieldClass, 'appearance-none')}>
+            {turnaroundOptions.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </Field>
+      </div>
+      <p className="-mt-3 text-sm text-muted-foreground">
+        See all prices on our{' '}
+        <Link href="/prices" className="underline underline-offset-4">
+          price list
+        </Link>
+        . Final quote confirmed on WhatsApp.
+      </p>
 
       <fieldset className="flex flex-col gap-3">
         <legend className={cn(labelClass, 'mb-2')}>How would you like your clean?</legend>

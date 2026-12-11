@@ -16,6 +16,7 @@ const sections: { id: string; title: string; points: string[] }[] = [
       'Quotes are based on the photos and details you send and are given on WhatsApp.',
       'The final price may change after we inspect the item in person [TO CONFIRM].',
       'Quotes are valid for [TO CONFIRM] days.',
+      'Prices may change depending on the level of service required.',
     ],
   },
   {
@@ -23,15 +24,16 @@ const sections: { id: string; title: string; points: string[] }[] = [
     title: 'Payment',
     points: [
       'Accepted payment methods: [TO CONFIRM].',
-      'Payment is due [TO CONFIRM: upfront / on collection / deposit].',
-      'Prices are quoted in [TO CONFIRM: currency].',
+      'Full payment is required before the service.',
+      'Prices are quoted in US dollars (USD).',
     ],
   },
   {
     id: 'turnaround',
     title: 'Turnaround',
     points: [
-      'Standard turnaround time is [TO CONFIRM].',
+      'Standard turnaround time is 2 to 3 days. Next-day (+$5) and same-day (+$10) service is available.',
+      'Repair services take 4 to 5 days, depending on the extent of the repair.',
       'Restorations and difficult items may take longer. We will let you know the expected time with your quote.',
     ],
   },
@@ -41,7 +43,7 @@ const sections: { id: string; title: string; points: string[] }[] = [
     points: [
       'Drop-off: we send you the drop-off location on WhatsApp when you request a clean.',
       'Biker pickup and return is available in [TO CONFIRM: areas]. Pickup fees: [TO CONFIRM].',
-      'Home visits (concierge cleaning at your home) are available in [TO CONFIRM: areas]. Call-out fee: [TO CONFIRM].',
+      'Home visits (concierge cleaning at your home) are available in [TO CONFIRM: areas]. The concierge service is $150 for 10 pairs.',
       'Someone must be available at the address at the agreed time [TO CONFIRM].',
     ],
   },

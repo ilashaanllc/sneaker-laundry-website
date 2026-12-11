@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHero, PhotoPlaceholder, SectionHeading, Sticker } from '@/components/brand'
+import Image from 'next/image'
+import { PageHero, SectionHeading, Sticker } from '@/components/brand'
 import { Marquee } from '@/components/marquee'
 import { ClosingCta } from '@/components/closing-cta'
 
@@ -32,7 +33,16 @@ export default function WhoWeArePage() {
 
       <section aria-labelledby="story-heading" className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
-          <PhotoPlaceholder label="Founder portrait: Tonderai 'Scabo' Adam" className="aspect-[4/5]" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl border-2 border-foreground">
+            <Image
+              src="/founder.jpg"
+              alt="Tonderai 'Scabo' Adam, founder of Smart Zhet"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
           <Sticker tone="ink" className="absolute -bottom-3 left-4 rotate-[-3deg]">
             Founder
           </Sticker>
@@ -55,7 +65,7 @@ export default function WhoWeArePage() {
             </p>
             <p>
               Today Smart Zhet has cleaned more than 20,000 pieces of footwear and is known as Zimbabwe&apos;s leading
-              sneaker laundry and shoe care service. The mission has not changed: saving soles.
+              sneaker laundry and shoe care service. The mission has not changed: save your sole today.
             </p>
           </div>
         </div>
