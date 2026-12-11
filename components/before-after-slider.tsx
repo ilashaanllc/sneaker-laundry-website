@@ -67,7 +67,7 @@ export function BeforeAfterSlider({
           </div>
         )}
 
-        <span className="absolute top-3 left-3 rounded-full border-2 border-foreground bg-card px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+        <span className="absolute top-3 left-3 rounded-full border-2 border-foreground bg-card px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-foreground">
           Before
         </span>
         <span className="absolute top-3 right-3 rounded-full border-2 border-foreground bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-foreground">

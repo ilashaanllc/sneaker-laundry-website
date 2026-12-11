@@ -7,7 +7,7 @@ import { ClosingCta } from '@/components/closing-cta'
 export const metadata: Metadata = {
   title: 'Who We Are',
   description:
-    'Smart Zhet was founded by Tonderai Leonard Adam, known as Scabo, a sneakerhead from Glen Norah who turned his cleaning craft into a business.',
+    'Smart Zhet was founded in 2018 by Tonderai Leonard Adam, known as O.G Scabo, a sneakerhead from Glen Norah who turned his cleaning craft into a business.',
 }
 
 const values = [
@@ -55,13 +55,20 @@ export default function WhoWeArePage() {
           <div className="flex max-w-xl flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
             <p>
               Before Smart Zhet was a business, it was a habit. Tonderai Leonard Adam, known to most as{' '}
-              <strong className="font-semibold text-foreground">Scabo</strong>, is a sneakerhead first, the kind of person
-              who could not let a good pair stay dirty.
+              <strong className="font-semibold text-foreground">O.G Scabo</strong>, learned sneaker care young. Growing up,
+              you kept the one pair you had clean, because the next pair might only come on Christmas day.
             </p>
             <p>
-              Cleaning his own kicks turned into cleaning friends&apos; kicks, and that craft grew into Smart Zhet
-              Sneaker Laundry, a business with its roots in{' '}
-              <strong className="font-semibold text-foreground">Glen Norah</strong>.
+              With his friend Ndabenkulu Khumalo he worked out a dry-wash technique to stay fresh on the streets, and over
+              the years they kept refining their methods. In 2018 he turned that craft into Smart Zhet Sneaker Laundry,
+              starting from a workshop in{' '}
+              <strong className="font-semibold text-foreground">Glen Norah</strong>, with friends and family as the first
+              customers.
+            </p>
+            <p>
+              The idea was simple: shoes deserve better than a one-size-fits-all scrub with harsh detergents and abrasive
+              tools. Every pair is cleaned for its material, from canvas and leather to suede, nubuck, mesh and Flyknit, and
+              dried by air, never in direct sunlight, which yellows and shrinks materials.
             </p>
             <p>
               Today Smart Zhet has cleaned more than 20,000 pieces of footwear and is known as Zimbabwe&apos;s leading

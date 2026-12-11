@@ -40,7 +40,7 @@ export default function OurWorkPage() {
           <SectionHeading eyebrow="Before / After" title={<span id="sliders-heading">The transformation</span>} />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <BeforeAfterSlider {...work.suedeNylon} />
-            <BeforeAfterSlider {...work.whiteLeather} />
+            <BeforeAfterSlider label="Leather boot, clean & condition" />
             <BeforeAfterSlider label="Mesh runner, full clean" />
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function OurWorkPage() {
               Send us your toughest pair
             </CtaLink>
           </div>
-          <BeforeAfterSlider label="Tough restoration case" className="[&_figcaption]:text-ink-foreground" />
+          <BeforeAfterSlider {...work.whiteLeather} className="[&_figcaption]:text-ink-foreground" />
         </div>
       </section>
 
