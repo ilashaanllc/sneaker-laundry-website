@@ -70,6 +70,7 @@ export const work = {
 export const photos = {
   cap: { src: '/work/corduroy-cap-after.webp', label: 'Corduroy trucker cap, clean' },
   boots: { src: '/work/nubuck-boots-after.webp', label: 'Nubuck work boots, clean' },
+  monkShoes: { src: '/work/leather-monk-shoes-after.webp', label: 'Leather monk-strap shoes, clean & condition' },
   runner: { src: '/work/runner-after.webp', label: 'Mesh & leather runner, clean' },
   suedeLowTop: { src: '/work/suede-lowtop-before-after.webp', label: 'Suede low-tops, restored (top) vs before (bottom)' },
 }

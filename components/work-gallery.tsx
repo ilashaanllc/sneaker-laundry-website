@@ -6,18 +6,18 @@ import { PhotoPlaceholder } from '@/components/brand'
 import { photos, work } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const categories = ['All', 'Sneakers', 'Boots', 'Caps'] as const
+const categories = ['All', 'Sneakers', 'Boots & Leather', 'Caps'] as const
 type Category = (typeof categories)[number]
 
 const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string; wide?: boolean; square?: boolean }[] = [
   { category: 'Sneakers', label: work.suedeNylon.label, tall: true, src: work.suedeNylon.after },
-  { category: 'Boots', label: photos.boots.label, src: photos.boots.src, square: true },
+  { category: 'Boots & Leather', label: photos.boots.label, src: photos.boots.src, square: true },
   { category: 'Sneakers', label: work.whiteLeather.label, tall: true, src: work.whiteLeather.after },
   { category: 'Sneakers', label: photos.suedeLowTop.label, src: photos.suedeLowTop.src, wide: true },
   { category: 'Caps', label: photos.cap.label, tall: true, src: photos.cap.src },
   { category: 'Sneakers', label: work.canvasLowTop.label, tall: true, src: work.canvasLowTop.after },
   { category: 'Sneakers', label: work.leatherLowTop.label, tall: true, src: work.leatherLowTop.after },
-  { category: 'Boots', label: 'Boot 02', tall: true },
+  { category: 'Boots & Leather', label: photos.monkShoes.label, tall: true, src: photos.monkShoes.src },
   { category: 'Caps', label: 'Cap 02' },
   { category: 'Sneakers', label: photos.runner.label, tall: true, src: photos.runner.src },
 ]
