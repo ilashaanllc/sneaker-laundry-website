@@ -44,4 +44,10 @@ export const press = [
   },
 ]
 
+export const featuredWork = {
+  label: 'Nylon & suede pair, deep clean',
+  before: '/work/suede-nylon-before.webp',
+  after: '/work/suede-nylon-after.webp',
+}
+
 export const materials = ['Canvas', 'Leather', 'Suede', 'Nubuck', 'Mesh', 'Flyknit', 'And more']
