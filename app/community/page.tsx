@@ -1,19 +1,13 @@
 import type { Metadata } from 'next'
 import { Instagram } from '@/components/instagram-icon'
-import { CtaLink, PageHero, PhotoPlaceholder, SectionHeading } from '@/components/brand'
+import { CtaLink, PageHero, SectionHeading } from '@/components/brand'
 import { PressCards } from '@/components/press-cards'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'In the Community',
-  description: 'Events, community work and press coverage of Smart Zhet Sneaker Laundry and Harare sneaker culture.',
+  description: 'Press coverage of Smart Zhet Sneaker Laundry and Harare sneaker culture, plus where to follow us on Instagram.',
 }
-
-const placeholders = [
-  { label: 'Event photo', title: 'Event name [TO ADD]', body: 'Add the event details, location and date once confirmed.' },
-  { label: 'Event photo', title: 'Event name [TO ADD]', body: 'Add the event details, location and date once confirmed.' },
-  { label: 'Community photo', title: 'Community project [TO ADD]', body: 'Describe the community work and who it supported.' },
-]
 
 export default function CommunityPage() {
   return (
@@ -24,34 +18,34 @@ export default function CommunityPage() {
           <>
             Built in the
             <br />
-            culture
+            <span className="bg-primary px-2">culture</span>
           </>
         }
-        intro="Smart Zhet grew out of Harare's sneaker scene. Here is where we show up, give back and get talked about."
+        intro="Smart Zhet grew out of Harare's sneaker scene. Read what's been written about us and follow along on Instagram."
       />
 
-      <section aria-labelledby="events-heading" className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
-        <SectionHeading eyebrow="Events & community work" title={<span id="events-heading">Where we show up</span>} />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
-          {placeholders.map((p, i) => (
-            <li key={i} className="flex flex-col gap-4">
-              <PhotoPlaceholder label={p.label} className="aspect-[4/3]" />
-              <h3 className="font-display text-2xl uppercase">{p.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10">
-          <CtaLink href={site.instagramUrl} external variant="outline">
-            <Instagram className="size-4" aria-hidden="true" /> Latest on Instagram
-          </CtaLink>
-        </div>
+      <section aria-labelledby="press-cards-heading" className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
+        <SectionHeading eyebrow="Press" title={<span id="press-cards-heading">In the news</span>} className="mb-12" />
+        <PressCards />
       </section>
 
-      <section aria-labelledby="press-cards-heading" className="border-t border-border bg-secondary">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
-          <SectionHeading eyebrow="Press" title={<span id="press-cards-heading">In the news</span>} className="mb-12" />
-          <PressCards />
+      <section aria-labelledby="instagram-heading" className="bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 md:flex-row md:items-end md:justify-between md:px-6 md:py-24">
+          <div className="flex flex-col gap-5">
+            <Instagram className="size-10 text-primary" aria-hidden="true" />
+            <h2 id="instagram-heading" className="font-display text-5xl uppercase leading-[0.9] md:text-7xl">
+              Fresh pairs,
+              <br />
+              every day
+            </h2>
+            <p className="max-w-md leading-relaxed text-ink-foreground/75">
+              Before and afters, restorations and what&apos;s happening in the scene. Follow{' '}
+              <span className="font-semibold text-ink-foreground">{site.instagramHandle}</span>.
+            </p>
+          </div>
+          <CtaLink href={site.instagramUrl} external className="self-start md:self-auto">
+            Follow on Instagram
+          </CtaLink>
         </div>
       </section>
     </>
