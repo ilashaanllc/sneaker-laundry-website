@@ -45,9 +45,10 @@ export function SiteFooter() {
             <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 break-all text-sm hover:text-primary">
               <Instagram className="size-4 shrink-0" aria-hidden="true" /> {site.instagramHandle}
             </a>
-            <p className="inline-flex min-h-11 items-center gap-3 text-sm">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 text-sm hover:text-primary">
               <MapPin className="size-4" aria-hidden="true" /> {site.location}
-            </p>
+              <span className="sr-only">(opens Google Maps)</span>
+            </a>
           </div>
 
           <div className="flex flex-col justify-end gap-2 text-xs text-ink-foreground/60">

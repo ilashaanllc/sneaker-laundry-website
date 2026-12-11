@@ -1,6 +1,15 @@
+import Image from 'next/image'
+import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function LogoMark({ className }: { className?: string }) {
+  if (site.logoSrc) {
+    return (
+      <span className={cn('relative inline-flex size-10 shrink-0 overflow-hidden rounded-full', className)}>
+        <Image src={site.logoSrc} alt="" fill sizes="56px" className="object-contain" priority />
+      </span>
+    )
+  }
   return (
     <span
       aria-hidden="true"

@@ -2,12 +2,20 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Camera, MessageCircle, Store, Truck } from 'lucide-react'
+import { Bike, Camera, Home, MessageCircle, Store } from 'lucide-react'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const itemTypes = ['Sneakers', 'Boots', 'Formal shoes', 'Sandals / slides', 'Cap', 'Clothing', 'Other']
-type Option = 'Drop-off' | 'Curbside Delivery'
+type Option = 'Drop-off' | 'Biker pickup' | 'Home visit'
+
+const options = [
+  { value: 'Drop-off', icon: Store, hint: 'You bring your item to our drop-off zone. We send you the location on WhatsApp.' },
+  { value: 'Biker pickup', icon: Bike, hint: 'Our biker collects from your address and brings it back clean.' },
+  { value: 'Home visit', icon: Home, hint: 'Concierge service: we come to you and clean your pairs at your home.' },
+] as const
+
+const needsAddress = (o: Option) => o !== 'Drop-off'
 
 const fieldClass =
   'min-h-12 w-full rounded-lg border-2 border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/60'
@@ -25,12 +33,14 @@ export function RequestForm() {
     const item = String(data.get('item') ?? '').trim()
     const notes = String(data.get('notes') ?? '').trim()
     const address = String(data.get('address') ?? '').trim()
+    const when = String(data.get('when') ?? '').trim()
 
     const next: Record<string, string> = {}
     if (!name) next.name = 'Please enter your name.'
     if (!/^[+\d][\d\s-]{6,}$/.test(phone)) next.phone = 'Please enter a valid phone number.'
     if (!item) next.item = 'Please choose an item type.'
-    if (option === 'Curbside Delivery' && !address) next.address = 'Please enter your address for curbside delivery.'
+    if (needsAddress(option) && !address)
+      next.address = option === 'Home visit' ? 'Please enter the address for the home visit.' : 'Please enter your pickup address.'
     setErrors(next)
     if (Object.keys(next).length > 0) {
       const first = Object.keys(next)[0]
@@ -45,7 +55,9 @@ export function RequestForm() {
       `Phone: ${phone}`,
       `Item type: ${item}`,
       `Option: ${option}`,
-      option === 'Curbside Delivery' ? `Address: ${address}` : null,
+      needsAddress(option) ? `Address: ${address}` : null,
+      needsAddress(option) && when ? `Preferred day/time: ${when}` : null,
+      option === 'Drop-off' ? 'Please send me the drop-off location.' : null,
       notes ? `Notes: ${notes}` : null,
       '',
       'I will attach photos of my item in this chat.',
@@ -81,14 +93,9 @@ export function RequestForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className={cn(labelClass, 'mb-2')}>How should we get it?</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              { value: 'Drop-off', icon: Store, hint: 'You bring the item to us.' },
-              { value: 'Curbside Delivery', icon: Truck, hint: 'We collect and return. Fees [TO CONFIRM].' },
-            ] as const
-          ).map(({ value, icon: Icon, hint }) => (
+        <legend className={cn(labelClass, 'mb-2')}>How would you like your clean?</legend>
+        <div className="grid gap-3 md:grid-cols-3">
+          {options.map(({ value, icon: Icon, hint }) => (
             <label
               key={value}
               className={cn(
@@ -114,10 +121,15 @@ export function RequestForm() {
         </div>
       </fieldset>
 
-      {option === 'Curbside Delivery' && (
-        <Field id="address" label="Address" error={errors.address}>
-          <textarea id="rf-address" name="address" rows={2} autoComplete="street-address" maxLength={300} placeholder="Street, suburb, Harare" className={fieldClass} aria-invalid={!!errors.address} aria-describedby={errors.address ? 'rf-address-error' : undefined} />
-        </Field>
+      {needsAddress(option) && (
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Field id="address" label={option === 'Home visit' ? 'Home address' : 'Pickup address'} error={errors.address}>
+            <textarea id="rf-address" name="address" rows={2} autoComplete="street-address" maxLength={300} placeholder="Street, suburb, Harare" className={fieldClass} aria-invalid={!!errors.address} aria-describedby={errors.address ? 'rf-address-error' : undefined} />
+          </Field>
+          <Field id="when" label="Preferred day / time (optional)">
+            <input id="rf-when" name="when" maxLength={80} placeholder="e.g. Saturday morning" className={fieldClass} />
+          </Field>
+        </div>
       )}
 
       <Field id="notes" label="Notes (optional)">

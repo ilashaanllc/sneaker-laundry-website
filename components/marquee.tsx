@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils'
 
-const phrases = ['Saving Soles', 'Another Sole Saved']
+const phrases = ['Save Your Sole Today', 'Another Sole Saved']
 
 export function Marquee({ className }: { className?: string }) {
   const items = Array.from({ length: 6 }, (_, i) => phrases[i % 2])
   return (
     <div className={cn('overflow-hidden border-y-2 border-foreground bg-primary py-3 text-primary-foreground', className)}>
-      <p className="sr-only">Saving soles. Another sole saved.</p>
+      <p className="sr-only">Save your sole today. Another sole saved.</p>
       <div aria-hidden="true" className="flex w-max animate-marquee">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">

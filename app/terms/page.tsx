@@ -36,11 +36,12 @@ const sections: { id: string; title: string; points: string[] }[] = [
     ],
   },
   {
-    id: 'curbside',
-    title: 'Curbside delivery & fees',
+    id: 'pickup',
+    title: 'Drop-off, biker pickup & home visits',
     points: [
-      'Curbside collection and return is available in [TO CONFIRM: areas].',
-      'Curbside delivery fees: [TO CONFIRM].',
+      'Drop-off: we send you the drop-off location on WhatsApp when you request a clean.',
+      'Biker pickup and return is available in [TO CONFIRM: areas]. Pickup fees: [TO CONFIRM].',
+      'Home visits (concierge cleaning at your home) are available in [TO CONFIRM: areas]. Call-out fee: [TO CONFIRM].',
       'Someone must be available at the address at the agreed time [TO CONFIRM].',
     ],
   },

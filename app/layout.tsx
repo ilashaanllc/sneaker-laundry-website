@@ -52,7 +52,9 @@ const jsonLd = {
   slogan: site.tagline,
   email: site.email,
   telephone: `+${site.whatsappNumber}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Harare', addressCountry: 'ZW' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Harare CBD', addressLocality: 'Harare', addressCountry: 'ZW' },
+  hasMap: site.mapsUrl,
+  areaServed: 'Harare',
   sameAs: [site.instagramUrl],
 }
 

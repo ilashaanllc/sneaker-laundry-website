@@ -1,18 +1,22 @@
 export const site = {
   name: 'Smart Zhet Sneaker Laundry',
   shortName: 'Smart Zhet',
-  tagline: 'Saving Soles',
+  tagline: 'Save Your Sole Today',
   line: 'Premium Sneaker Care',
   claim: "Zimbabwe's Leading Sneaker Laundry & Shoe Care Service.",
   stat: '20,000+',
   statLabel: 'footwear cleaned',
   phoneDisplay: '+263 71 956 0356',
   whatsappNumber: '263719560356',
+  // Switch to 'adamtonderai@smartzhet.com' once the smartzhet.com mailbox is live.
   email: 'smartzhet@gmail.com',
   instagramHandle: '@smartzhet_sneaker_laundry',
   instagramUrl: 'https://www.instagram.com/smartzhet_sneaker_laundry/',
-  location: 'Harare, Zimbabwe',
-  url: 'https://smartzhet.co.zw',
+  location: 'Harare CBD, Zimbabwe',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Smart+Zhet+Sneaker+Laundry+Harare',
+  url: 'https://smartzhet.com',
+  // Set to e.g. '/logo.png' once the logo file is in /public; until then a text mark is shown.
+  logoSrc: null as string | null,
 }
 
 export function whatsappLink(message?: string) {
