@@ -41,7 +41,7 @@ export default function OurWorkPage() {
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <BeforeAfterSlider {...work.suedeNylon} />
             <BeforeAfterSlider {...work.canvasLowTop} />
-            <BeforeAfterSlider label="Mesh runner, full clean" />
+            <BeforeAfterSlider {...work.leatherLowTop} />
           </div>
         </div>
       </section>

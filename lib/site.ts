@@ -60,6 +60,11 @@ export const work = {
     before: '/work/canvas-lowtop-before.webp',
     after: '/work/canvas-lowtop-after.webp',
   },
+  leatherLowTop: {
+    label: 'White leather sneaker, stain removal & full clean',
+    before: '/work/leather-lowtop-before.webp',
+    after: '/work/leather-lowtop-after.webp',
+  },
 }
 
 export const photos = {

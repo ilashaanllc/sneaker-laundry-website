@@ -17,6 +17,7 @@ const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean
   { category: 'Caps', label: photos.cap.label, tall: true, src: photos.cap.src },
   { category: 'Clothing', label: 'Clothing 01', tall: true },
   { category: 'Sneakers', label: work.canvasLowTop.label, tall: true, src: work.canvasLowTop.after },
+  { category: 'Sneakers', label: work.leatherLowTop.label, tall: true, src: work.leatherLowTop.after },
   { category: 'Boots', label: 'Boot 02', tall: true },
   { category: 'Caps', label: 'Cap 02' },
   { category: 'Sneakers', label: photos.runner.label, tall: true, src: photos.runner.src },
