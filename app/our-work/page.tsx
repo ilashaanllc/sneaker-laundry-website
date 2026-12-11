@@ -24,7 +24,7 @@ export default function OurWorkPage() {
             saved.
           </>
         }
-        intro="Sneakers, boots, caps and clothing. Filter the gallery, drag the sliders and see the work up close."
+        intro="Sneakers, boots and caps. Filter the gallery, drag the sliders and see the work up close."
       />
 
       <section aria-labelledby="gallery-heading" className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">

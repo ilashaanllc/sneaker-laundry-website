@@ -6,7 +6,7 @@ import { PhotoPlaceholder } from '@/components/brand'
 import { photos, work } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const categories = ['All', 'Sneakers', 'Boots', 'Caps', 'Clothing'] as const
+const categories = ['All', 'Sneakers', 'Boots', 'Caps'] as const
 type Category = (typeof categories)[number]
 
 const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean; src?: string; wide?: boolean; square?: boolean }[] = [
@@ -15,13 +15,11 @@ const items: { category: Exclude<Category, 'All'>; label: string; tall?: boolean
   { category: 'Sneakers', label: work.whiteLeather.label, tall: true, src: work.whiteLeather.after },
   { category: 'Sneakers', label: photos.suedeLowTop.label, src: photos.suedeLowTop.src, wide: true },
   { category: 'Caps', label: photos.cap.label, tall: true, src: photos.cap.src },
-  { category: 'Clothing', label: 'Clothing 01', tall: true },
   { category: 'Sneakers', label: work.canvasLowTop.label, tall: true, src: work.canvasLowTop.after },
   { category: 'Sneakers', label: work.leatherLowTop.label, tall: true, src: work.leatherLowTop.after },
   { category: 'Boots', label: 'Boot 02', tall: true },
   { category: 'Caps', label: 'Cap 02' },
   { category: 'Sneakers', label: photos.runner.label, tall: true, src: photos.runner.src },
-  { category: 'Clothing', label: 'Clothing 02' },
 ]
 
 export function WorkGallery() {
