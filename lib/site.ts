@@ -73,4 +73,7 @@ export const photos = {
   suedeLowTop: { src: '/work/suede-lowtop-before-after.webp', label: 'Suede low-tops, restored (top) vs before (bottom)' },
 }
 
+// Instagram reels shown on Our Work (IDs from the reel URLs).
+export const reels = ['DH3F60voQde', 'DFzokQkIHZr', 'DG2bm_ZIzXh', 'C0Q6mbDoYa7']
+
 export const materials = ['Canvas', 'Leather', 'Suede', 'Nubuck', 'Mesh', 'Flyknit', 'And more']

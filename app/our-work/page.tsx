@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { Play } from 'lucide-react'
 import { Instagram } from '@/components/instagram-icon'
-import { CtaLink, PageHero, PhotoPlaceholder, SectionHeading, Sticker } from '@/components/brand'
+import { CtaLink, PageHero, SectionHeading, Sticker } from '@/components/brand'
 import { WorkGallery } from '@/components/work-gallery'
 import { BeforeAfterSlider } from '@/components/before-after-slider'
 import { Marquee } from '@/components/marquee'
 import { ClosingCta } from '@/components/closing-cta'
-import { site, work } from '@/lib/site'
+import { reels, site, work } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Our Work',
@@ -74,17 +73,27 @@ export default function OurWorkPage() {
             <Instagram className="size-4" aria-hidden="true" /> Follow on Instagram
           </CtaLink>
         </div>
-        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible">
-          {['Reel: clean timelapse', 'Reel: sole whitening', 'Reel: suede revival', 'Reel: drop-off day'].map((label) => (
-            <li key={label} className="relative w-[70%] shrink-0 snap-start md:w-auto">
-              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="group block">
-                <PhotoPlaceholder label={label} tone="dark" className="aspect-[9/16]" />
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110">
-                    <Play className="size-6" aria-hidden="true" />
-                  </span>
-                </span>
-                <span className="sr-only">Watch on Instagram (opens in a new tab)</span>
+        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
+          {reels.map((id, i) => (
+            <li key={id} className="flex w-[85%] shrink-0 snap-start flex-col gap-2 sm:w-auto">
+              {/* Instagram embed: 9:16 video plus room for Instagram's header and footer. */}
+              <div className="relative overflow-hidden rounded-xl border-2 border-foreground bg-card" style={{ paddingBottom: 'calc(177.78% + 150px)' }}>
+                <iframe
+                  src={`https://www.instagram.com/reel/${id}/embed/`}
+                  title={`Smart Zhet Instagram reel ${i + 1}`}
+                  loading="lazy"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              </div>
+              <a
+                href={`https://www.instagram.com/reel/${id}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-bold uppercase tracking-wide hover:underline"
+              >
+                <Instagram className="size-4" aria-hidden="true" /> Watch on Instagram
+                <span className="sr-only">(reel {i + 1}, opens in a new tab)</span>
               </a>
             </li>
           ))}
