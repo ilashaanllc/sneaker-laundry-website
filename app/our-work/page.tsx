@@ -73,7 +73,7 @@ export default function OurWorkPage() {
             <Instagram className="size-4" aria-hidden="true" /> Follow on Instagram
           </CtaLink>
         </div>
-        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
+        <ul className="relative mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
           {reels.map((id, i) => (
             <li key={id} className="flex w-[85%] shrink-0 snap-start flex-col gap-2 sm:w-auto">
               {/* Instagram embed: 9:16 video plus room for Instagram's header and footer. */}
