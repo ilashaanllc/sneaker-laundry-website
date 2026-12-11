@@ -55,6 +55,11 @@ export const work = {
     before: '/work/white-leather-before.webp',
     after: '/work/white-leather-after.webp',
   },
+  canvasLowTop: {
+    label: 'Canvas low-tops, full revival',
+    before: '/work/canvas-lowtop-before.webp',
+    after: '/work/canvas-lowtop-after.webp',
+  },
 }
 
 export const materials = ['Canvas', 'Leather', 'Suede', 'Nubuck', 'Mesh', 'Flyknit', 'And more']
